@@ -1,0 +1,979 @@
+
+:root {
+    --primary-dark: #3E2723;   
+    --primary-mid: #5D4037;    
+    --accent-gold: #D7CCC8;   
+    --warm-highlight: #CDAF85; 
+    --bg-light: #FDFBF7;       
+    --text-dark: #2A1B18;      
+    --text-muted: #795548;     
+    --shadow: rgba(62, 39, 35, 0.08);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    height: 75px;
+    background-color: #2e2020;
+    box-shadow: 0 4px 20px var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.logo span {
+    color: var(--warm-highlight);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    padding-bottom: 4px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--warm-highlight);
+}
+
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-dark);
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+
+.rekomendasi-header {
+    position: relative;
+    height: 40vh;
+    background: url('https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.header-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(62, 39, 35, 0.85), rgba(42, 27, 24, 0.75));
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.header-content h1 {
+    font-family: 'Lora', serif;
+    font-size: 40px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.header-content h1 span {
+    color: var(--warm-highlight);
+}
+
+.header-content p {
+    font-size: 16px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+
+.container-rekomendasi {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+}
+
+
+.filter-sidebar {
+    background-color: #ffffff;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px var(--shadow);
+    height: fit-content;
+    position: sticky;
+    top: 110px;
+}
+
+.filter-sidebar h3 {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+.filter-options {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filter-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+    background-color: var(--bg-light);
+    color: var(--primary-dark);
+    padding-left: 20px;
+}
+
+.filter-btn.active {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Grid Bagian Kartu Makanan */
+.items-section {
+    width: 100%;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* Desain Kartu Kuliner Premium */
+.culinary-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+}
+
+.culinary-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(62, 39, 35, 0.15);
+}
+
+.card-image-wrapper {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-img {
+    height: 100%;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.culinary-card:hover .card-img {
+    transform: scale(1.06);
+}
+
+/* Label Badge Kategori */
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.badge-legendaris { background-color: #8D6E63; }
+.badge-malam { background-color: #4E342E; }
+.badge-ndeso { background-color: #A1887F; }
+.badge-pedas { background-color: #BF360C; }
+
+/* Detail Teks Kartu */
+.card-details {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.card-details h3 {
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.card-desc {
+    font-size: 13px;
+    color: #555555;
+    margin-bottom: 15px;
+    flex-grow: 1;
+    text-align: justify;
+}
+
+.card-highlight {
+    background-color: var(--bg-light);
+    border-left: 3px solid var(--warm-highlight);
+    padding: 10px;
+    font-size: 12px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 20px;
+}
+
+.card-footer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0,0,0,0.03);
+}
+
+.price-range {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary-mid);
+}
+
+.btn-explore {
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 13.5px;
+    transition: all 0.2s ease;
+}
+
+.btn-explore:hover {
+    color: var(--warm-highlight);
+    transform: translateX(4px);
+}
+
+/* Desain Footer Premium */
+.footer {
+    background-color: #2d1e13; /* Coklat Gelap Sangat Tua */
+    color: #ffffff;
+    padding: 60px 10% 20px;
+    display: block;
+    width: 100%;
+    clear: both;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-info h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.footer-info h3 span {
+    color: #e6b38a; 
+}
+
+.footer-info p {
+    color: #cca98f;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.footer-links h4, .footer-social h4 {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: #e6b38a;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links ul li a {
+    color: #cca98f;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+    color: #fff;
+    padding-left: 5px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background: #4a3728;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    background: #895834;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #4a3728;
+    font-size: 0.85rem;
+    color: #8a7360;
+}
+
+  
+.home-categories {
+    padding: 60px 10% 80px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.categories-header {
+    margin-bottom: 40px;
+}
+
+.categories-header h2 {
+    font-size: 2.2rem;
+    color: #4a3728;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+/* Garis dekoratif kecil di bawah judul kategori */
+.categories-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #895834;
+}
+
+.categories-header p {
+    color: #8a7360;
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.category-box {
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    padding: 40px 30px;
+    color: white;
+    text-align: left;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(45, 30, 19, 0.1);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Efek zoom gambar saat box di-hover */
+.category-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(45, 30, 19, 0.25);
+}
+
+.category-badge {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    background-color: #e6b38a;
+    color: #2d1e13;
+    padding: 4px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.category-box h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.category-box p {
+    font-size: 0.88rem;
+    color: #f5eae1;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.category-link {
+    color: #e6b38a;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.category-link:hover {
+    color: #ffffff;
+    padding-left: 5px;
+}
+
+/* RESPONSIVE FILTER KATEGORI */
+@media (max-width: 968px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .category-box {
+        min-height: 260px;
+    }
+    .home-categories {
+        padding: 50px 5% 60px;
+    }
+}
+
+/* Container Utama Detail */
+.detail-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.detail-content {
+    background-color: #ffffff;
+    border: 1px solid #ebdcd0;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+/* Tombol Tutup */
+.btn-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #8c2d19;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-close:hover {
+    background-color: #702111;
+}
+
+#detail-title {
+    color: #4a3321;
+    font-size: 1.8rem;
+    margin-top: 0;
+}
+
+#detail-desc {
+    color: #6e5d53;
+    margin-bottom: 30px;
+}
+
+/* Grid Lauk/Menu Detail */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.sub-card {
+    background-color: #fdfbf7;
+    border: 1px solid #ebdcd0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.sub-card h3 {
+    color: #8c2d19;
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.sub-card p {
+    color: #5d534f;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Animasi Muncul */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+   
+:root {
+    --primary-brown: #4a3728;   /* Cokelat Gudeg Tua */
+    --accent-brown: #895834;    /* Cokelat Terang */
+    --gold: #e6b38a;            /* Aksen Emas Tradisional */
+    --cream: #fbf8f5;           /* Background Cream Lembut */
+    --white: #ffffff;
+    --text-dark: #2d1e13;
+    --text-light: #7a6655;
+    --shadow: 0 10px 30px rgba(74, 55, 40, 0.08);
+    --border-radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. NAVBAR STYLING
+   ========================================================================== */
+.navbar {
+    background-color: var(--primary-brown);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #f5eae1;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* ==========================================================================
+   3. LAYOUT & CARDS AREA
+   ========================================================================== */
+.detail-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.detail-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.detail-header h1 {
+    font-size: 2.4rem;
+    color: var(--primary-brown);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.detail-header .subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+/* Flexbox Responsif untuk Kolom Kiri dan Kanan */
+.main-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.left-column {
+    flex: 1.8;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.right-column {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Penanganan Elemen Card */
+.card {
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--accent-brown);
+}
+
+.card h2, .card h3 {
+    color: var(--primary-brown);
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 1.4rem;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.card h2::after, .card h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 45px;
+    height: 3px;
+    background-color: var(--gold);
+}
+
+
+.detail-banner {
+    width: 100%;
+    height: 380px;
+    background-color: var(--primary-brown); /* Fallback warna jika gambar di HTML gagal dimuat */
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden; 
+}
+
+
+.detail-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.history p {
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    text-align: justify;
+}
+
+.recipe-list {
+    list-style-position: inside;
+    margin-bottom: 20px;
+}
+
+.recipe-list li {
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.recipe-step {
+    background-color: var(--cream);
+    padding: 15px 20px;
+    border-left: 4px solid var(--accent-brown);
+    border-radius: 4px;
+}
+
+.quick-facts {
+    background-color: #fdfcfb;
+}
+
+.fact-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.fact-item .icon {
+    font-size: 1.1rem;
+}
+
+.back-navigation {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.btn-detail {
+    display: inline-block;
+    background-color: var(--primary-brown);
+    color: var(--white);
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(74, 55, 40, 0.2);
+}
+
+.btn-detail:hover {
+    background-color: var(--accent-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(74, 55, 40, 0.3);
+}
+
+/* ==========================================================================
+   6. FOOTER STYLING
+   ========================================================================== */
+.footer {
+    background-color: var(--primary-brown);
+    color: #f5eae1;
+    padding: 60px 0 20px;
+    margin-top: 80px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 0 20px;
+    justify-content: space-between;
+}
+
+.footer-info {
+    flex: 1.5;
+    min-width: 250px;
+}
+
+.footer-info h3 {
+    color: var(--white);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.footer-info h3 span {
+    color: var(--gold);
+}
+
+.footer-info p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.footer-links, .footer-social {
+    flex: 1;
+    min-width: 180px;
+}
+
+.footer-links h4, .footer-social h4 {
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #f5eae1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    display: flex;
+    width: 38px;
+    height: 38px;
+    background-color: rgba(255, 255, 255, 0.1);
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: background 0.3s;
+}
+
+.social-icon:hover {
+    background-color: var(--accent-brown);
+    color: var(--gold);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* ==========================================================================
+   7. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 968px) {
+    .main-layout {
+        flex-direction: column;
+    }
+    
+    .left-column, .right-column {
+        width: 100%;
+    }
+    
+    .detail-banner {
+        height: 280px;
+    }
+}
+
+@media (max-width: 576px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .detail-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+}

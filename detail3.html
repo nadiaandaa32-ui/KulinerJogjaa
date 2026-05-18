@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panganan Awrat - Ragam Rasa Jogja</title>
+    <style>
+        :root {
+            --cokelat-gelap: #2D1E13;
+            --cokelat-medium: #5C4033;
+            --cokelat-muda: #A07855D3;
+            --krem-latar: #F9F6F0;
+            --putih: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--krem-latar);
+            color: var(--cokelat-gelap);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header-detail {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 2px dashed var(--cokelat-medium);
+            padding-bottom: 20px;
+        }
+
+        .header-detail h1 {
+            color: var(--cokelat-gelap);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-kembali {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--cokelat-medium);
+            color: var(--putih);
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-kembali:hover {
+            background-color: var(--cokelat-gelap);
+        }
+
+        /* Grid Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background-color: var(--putih);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(45, 30, 19, 0.1);
+            border: 1px solid rgba(92, 64, 51, 0.1);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 20px;
+        }
+
+        .menu-title {
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+            color: var(--cokelat-gelap);
+        }
+
+        .menu-price {
+            font-weight: bold;
+            color: #B25329;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .menu-desc {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+        }
+    </style>
+    
+    <body>
+    <div class="container">
+        <a href="ragam rasa.html" class="btn-kembali">➔ Kembali ke Beranda</a>
+        
+        <div class="header-detail">
+            <h1>Unjukan (Minuman Hangat & Segar)</h1>
+            <p>Racikan minuman tradisional kaya rempah untuk kehangatan malam Malioboro.</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="https://i1-e.pinimg.com/1200x/a2/08/55/a20855162aa480589f57d3ad4a9536b6.jpg" alt="Wedang Uwuh" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Wedang Uwuh Imogiri</h3>
+                    <div class="menu-price">Rp 8.000</div>
+                    <p class="menu-desc">Disebut "minuman sampah" karena tampilannya yang dipenuhi serutan kayu secang (membuat air berwarna merah), jahe, cengkeh, dan gula batu.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://i1-e.pinimg.com/1200x/bc/ac/84/bcac842d7c1edb9bb5518746e90a469c.jpg" alt="Kopi Jos" class="menu-img">
+                <div class="menu-content">
+                    <h3 class="menu-title">Kopi Jos Angkringan</h3>
+                    <div class="menu-price">Rp 7.000</div>
+                    <p class="menu-desc">Kopi hitam pekat khas angkringan yang disajikan unik dengan mencelupkan arang kayu membara langsung ke dalam gelas, menghasilkan aroma gosong (*smoky*) berkhasiat netralisir racun.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>Kuliner<span>Jogja</span></h3>
+                <p>Media informasi kuliner Yogyakarta paling lengkap. Menjaga warisan rasa budaya Nusantara agar tetap abadi sepanjang masa.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#rekomendasi">Rekomendasi</a></li>
+                    <li><a href="#resep">Resep</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Ikuti Kami</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">FB</a>
+                    <a href="#" class="social-icon">IG</a>
+                    <a href="#" class="social-icon">TW</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Kuliner Jogja. Seluruh Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+</body>
